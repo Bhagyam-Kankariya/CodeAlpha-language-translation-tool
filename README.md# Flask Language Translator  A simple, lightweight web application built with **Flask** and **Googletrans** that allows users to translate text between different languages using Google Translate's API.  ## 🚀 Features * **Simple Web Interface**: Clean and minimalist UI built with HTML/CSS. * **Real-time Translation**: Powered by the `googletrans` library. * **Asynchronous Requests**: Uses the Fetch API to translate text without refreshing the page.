@@ -1,0 +1,8 @@
+# Flask Language Translator
+
+A simple, lightweight web application built with **Flask** and **Googletrans** that allows users to translate text between different languages using Google Translate's API.
+
+## 🚀 Features
+* **Simple Web Interface**: Clean and minimalist UI built with HTML/CSS.
+* **Real-time Translation**: Powered by the `googletrans` library.
+* **Asynchronous Requests**: Uses the Fetch API to translate text without refreshing the page.
