@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Translator</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;padding:40px}
+.card{background:white;padding:20px;border-radius:10px;width:400px;margin:auto}
+button{padding:10px;width:100%;background:#4CAF50;color:white;border:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Language Translator</h2>
+<textarea id="text" style="width:100%;height:80px"></textarea><br><br>
+<select id="src"><option value="en">English</option></select>
+<select id="tgt"><option value="hi">Hindi</option></select><br><br>
+<button onclick="translateText()">Translate</button>
+<p id="out"></p>
+</div>
+<script>
+function translateText(){
+fetch('/translate',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({text:text.value,source:src.value,target:tgt.value})})
+.then(r=>r.json()).then(d=>out.innerText=d.translated_text)
+}
+</script>
+</body>
+</html>
